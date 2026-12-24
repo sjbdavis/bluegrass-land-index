@@ -1,0 +1,214 @@
+<!-- Bluegrass Land Price Index — paste into a Squarespace Code Block (HTML mode). Reads fresh numbers from https://sjbdavis.github.io/bluegrass-land-index/data.json and falls back to the copy built in below. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<div id="bli">
+<style>
+#bli{--navy:#16243B;--gold:#B8954A;--cream:#F7F4ED;--ink:#16243B;--muted:#5d6676;--line:#e3dccb;--card:#fffdf8;
+font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.5;max-width:1120px;margin:0 auto;padding:40px 28px 48px;box-sizing:border-box}
+#bli *{box-sizing:border-box}
+#bli h1,#bli h2,#bli h3{font-family:'Playfair Display',Georgia,serif;color:var(--navy);margin:0;font-weight:600;letter-spacing:0}
+#bli .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+#bli h1{font-size:44px;line-height:1.1;margin:10px 0 8px}
+#bli .sub{color:var(--muted);font-size:14px}
+#bli .rule{width:56px;height:2px;background:var(--gold);margin:18px 0}
+#bli .lead{font-size:17px;max-width:760px;margin:0 0 28px}
+#bli section{margin-top:44px}
+#bli h2{font-size:28px;margin-bottom:6px}
+#bli .note{font-size:13px;color:var(--muted)}
+#bli .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+#bli .card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);padding:16px 16px 14px}
+#bli .card .k{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+#bli .card .v{font-family:'Playfair Display',Georgia,serif;font-size:30px;font-weight:600;margin:4px 0 2px}
+#bli .card .d{font-size:13px;color:var(--muted)}
+#bli .up{color:#2f6b3f;font-weight:600}#bli .down{color:#9a3b2e;font-weight:600}
+#bli table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:14px}
+#bli th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:var(--navy);padding:10px 12px;font-weight:600;white-space:nowrap}
+#bli th.num,#bli td.num{text-align:right}
+#bli td{padding:10px 12px;border-top:1px solid var(--line)}
+#bli tbody tr:hover{background:#f3ecdd}
+#bli th.sort{cursor:pointer}#bli th.sort:hover{color:#f0dfb8}
+#bli .btns{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+#bli button.t{font:inherit;font-size:13px;border:1px solid var(--navy);background:transparent;color:var(--navy);padding:6px 12px;cursor:pointer}
+#bli button.t.on{background:var(--navy);color:#fff}
+#bli .panel{background:var(--card);border:1px solid var(--line);padding:18px}
+#bli .mapgrid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
+@media(max-width:820px){#bli .mapgrid{grid-template-columns:1fr}#bli h1{font-size:34px}}
+#bli svg{display:block;width:100%;height:auto}
+#bli .cty{stroke:#fff;stroke-width:1.2;cursor:pointer;transition:opacity .15s}
+#bli .cty:hover{opacity:.85}#bli .cty.sel{stroke:var(--gold);stroke-width:3}
+#bli .lab{font-size:11px;pointer-events:none;font-weight:600}
+#bli .tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;font-size:12px;padding:8px 10px;display:none;white-space:nowrap;z-index:5}
+#bli .legend{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+#bli .legend i{display:inline-block;width:22px;height:10px}
+#bli .dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px;margin:12px 0}
+#bli .dl span:nth-child(even){text-align:right;font-weight:600}
+#bli .flag{font-size:12px;background:#f3ecdd;border-left:3px solid var(--gold);padding:6px 10px;margin-top:10px}
+#bli .promo{background:var(--navy);color:#fff;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+#bli .promo h3{color:#fff;font-size:24px}
+#bli .promo p{margin:6px 0 0;color:#d9dde5;font-size:14px}
+#bli a.cta{display:inline-block;background:var(--gold);color:var(--navy);text-decoration:none;font-weight:600;padding:12px 20px;font-size:14px}
+#bli a.cta.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+#bli .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){#bli .grid2{grid-template-columns:1fr}}
+#bli footer{margin-top:48px;border-top:1px solid var(--line);padding-top:20px;font-size:12.5px;color:var(--muted)}
+#bli footer p{margin:0 0 10px}
+#bli .contact{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);padding:20px;margin-top:44px}
+#bli .contact strong{font-family:'Playfair Display',Georgia,serif;font-size:20px;color:var(--navy);font-weight:600}
+</style>
+<div class="eyebrow">Christie's International Real Estate Bluegrass · Land Price Index</div>
+<h1>Bluegrass Land Market by County</h1>
+<div class="sub" id="sub"></div>
+<div class="rule"></div>
+<p class="lead" id="lead"></p>
+<div class="cards" id="cards"></div>
+<p class="note" style="margin-top:10px" id="cardnote"></p>
+<section>
+<h2>Price per acre by tract size</h2>
+<p class="note" style="margin-bottom:12px" id="segnote"></p>
+<table><thead><tr><th>Tract size</th><th class="num">Median $/acre</th><th class="num vsb">vs. 2024</th><th class="num">Median price</th><th class="num">Median acres</th><th class="num">Sales</th></tr></thead><tbody id="segtb"></tbody></table>
+</section>
+<section>
+<h2>Price per acre over time</h2>
+<p class="note" id="trendnote"></p>
+<div class="btns" id="trendbtns"></div>
+<div class="panel"><svg id="trend" viewBox="0 0 900 340" role="img" aria-label="Median price per acre by year"></svg>
+<div class="legend"><span><i style="background:var(--navy)"></i> Full year</span><span><i style="background:#fff;border:2px solid var(--navy)"></i> Partial year</span></div></div>
+</section>
+<section>
+<div class="promo"><div><div class="eyebrow">Full report</div><h3>The Bluegrass Land Report · 2026</h3><p>County rankings, monthly activity, cash vs. financed buyers and the year's key trends.</p></div>
+<a class="cta" id="pdflink" href="PDF_URL_HERE" target="_blank" rel="noopener">Read the full report</a></div>
+</section>
+<section>
+<h2>Explore by county</h2>
+<p class="note">Hover over a county for a quick look, or click it for details.</p>
+<div class="btns" id="mapbtns"></div>
+<div class="mapgrid">
+<div class="panel" style="position:relative"><svg id="map"></svg><div class="tip" id="tip"></div><div class="legend" id="maplegend"></div></div>
+<div class="panel" id="detail"></div>
+</div>
+</section>
+<section>
+<h2>All counties</h2>
+<p class="note" style="margin-bottom:12px">Click a column to sort. Click a row to see that county above. Medians need at least 5 sales. Large county changes (over about 50%) usually reflect a different mix of tract sizes sold rather than a true price jump.</p>
+<div style="overflow-x:auto"><table><thead><tr id="cthead"></tr></thead><tbody id="ctb"></tbody></table></div>
+</section>
+<div class="contact"><div><strong>Stephen J B Davis</strong><br><span class="note">Land Specialist and Residential Realtor® · Christie's International Real Estate Bluegrass</span></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="cta" href="tel:8594470299">Call 859.447.0299</a><a class="cta ghost" href="https://landandhomes.co" target="_blank" rel="noopener">landandhomes.co</a></div></div>
+<footer>
+<p><strong>Methodology.</strong> Closed MLS sales of land and farm tracts of 5 acres or more in Anderson, Bath, Bourbon, Boyle, Clark, Fayette, Franklin, Garrard, Harrison, Jessamine, Madison, Mercer, Montgomery, Nicholas, Scott and Woodford counties. Sales with a home or living quarters (bedrooms, bathrooms, finished living area, or a farm house) are excluded. Price per acre is the close price divided by lot size in acres; the median is the middle sale. Days to contract run from listing to purchase contract; days to close run from contract to closing. Data covers <span id="mrange"></span>, refreshed every two weeks from the MLS. County medians and trends need at least 5 sales and can swing with the mix of tract sizes sold.</p>
+<p><strong>Disclaimer.</strong> This report is for informational purposes only. The information in it is deemed to be accurate but accuracy is not ultimately guaranteed. It is strongly advised that you consult your real estate and financial professionals before taking any actions that may be initiated based on the contents of this report.</p>
+<p>Kentucky Real Estate License #243465 · Broker: Pam Jury, License #217952 · Christie's International Real Estate Bluegrass</p>
+</footer>
+<script>
+(function(){
+const DATA_URL='https://sjbdavis.github.io/bluegrass-land-index/data.json', FALLBACK={"meta":{"cy":2026,"by":2025,"partial":true,"updated":"2026-12-23","updatedLabel":"December 23, 2026","range":"January 2 – December 22, 2026","through":"December 22","firstYear":2020,"histStart":"June 2020","trendFrom":2021,"total":2625},"overall":{"cur":{"n":305,"med":12729,"wt":10354,"vol":94161570,"acres":9094,"medAc":12.0,"medPrice":212500,"l2c":62,"c2c":34},"base":{"n":316,"med":11976,"wt":9694,"vol":104838023,"acres":10815,"medAc":13.3,"medPrice":214950,"l2c":61,"c2c":33},"cash":43},"years":[{"yr":2020,"label":"2020 (Jun–Dec)","partial":true,"n":333,"med":5767,"wt":4700,"vol":66263258,"acres":14098,"medAc":17.6,"medPrice":115000,"l2c":70,"c2c":38},{"yr":2021,"label":"2021","partial":false,"n":512,"med":6278,"wt":5893,"vol":128477629,"acres":21803,"medAc":17.8,"medPrice":142000,"l2c":35,"c2c":42},{"yr":2022,"label":"2022","partial":false,"n":399,"med":9000,"wt":6705,"vol":112896063,"acres":16837,"medAc":16.3,"medPrice":176946,"l2c":28,"c2c":37},{"yr":2023,"label":"2023","partial":false,"n":373,"med":8725,"wt":7760,"vol":137469404,"acres":17715,"medAc":18.4,"medPrice":190000,"l2c":41,"c2c":34},{"yr":2024,"label":"2024","partial":false,"n":387,"med":11058,"wt":8543,"vol":126471767,"acres":14804,"medAc":14.2,"medPrice":199000,"l2c":56,"c2c":32},{"yr":2025,"label":"2025","partial":false,"n":316,"med":11976,"wt":9694,"vol":104838023,"acres":10815,"medAc":13.3,"medPrice":214950,"l2c":61,"c2c":33},{"yr":2026,"label":"2026 (through Dec 22)","partial":true,"n":305,"med":12729,"wt":10354,"vol":94161570,"acres":9094,"medAc":12.0,"medPrice":212500,"l2c":62,"c2c":34}],"segs":[{"seg":"5–20","cur":{"n":194,"med":17249,"wt":20898,"vol":37515870,"acres":1795,"medAc":8.0,"medPrice":152000,"l2c":68,"c2c":31},"base":{"n":186,"med":17829,"wt":21236,"vol":35941931,"acres":1692,"medAc":8.1,"medPrice":155000,"l2c":66,"c2c":32},"hist":[{"yr":2020,"med":8500,"n":175,"partial":true},{"yr":2021,"med":9710,"n":277,"partial":false},{"yr":2022,"med":12625,"n":220,"partial":false},{"yr":2023,"med":12325,"n":192,"partial":false},{"yr":2024,"med":15000,"n":223,"partial":false},{"yr":2025,"med":17829,"n":186,"partial":false},{"yr":2026,"med":17249,"n":194,"partial":true}]},{"seg":"20.1–49.99","cur":{"n":62,"med":9282,"wt":10274,"vol":20845989,"acres":2029,"medAc":32.1,"medPrice":269412,"l2c":62,"c2c":41},"base":{"n":68,"med":7552,"wt":9080,"vol":21421310,"acres":2359,"medAc":35.0,"medPrice":265000,"l2c":32,"c2c":34},"hist":[{"yr":2020,"med":4000,"n":74,"partial":true},{"yr":2021,"med":4970,"n":101,"partial":false},{"yr":2022,"med":6860,"n":82,"partial":false},{"yr":2023,"med":7143,"n":87,"partial":false},{"yr":2024,"med":7469,"n":74,"partial":false},{"yr":2025,"med":7552,"n":68,"partial":false},{"yr":2026,"med":9282,"n":62,"partial":true}]},{"seg":"50+","cur":{"n":49,"med":5564,"wt":6793,"vol":35799711,"acres":5270,"medAc":86.1,"medPrice":488000,"l2c":51,"c2c":44},"base":{"n":62,"med":4874,"wt":7020,"vol":47474782,"acres":6763,"medAc":75.0,"medPrice":402500,"l2c":64,"c2c":36},"hist":[{"yr":2020,"med":2542,"n":84,"partial":true},{"yr":2021,"med":3390,"n":134,"partial":false},{"yr":2022,"med":3704,"n":97,"partial":false},{"yr":2023,"med":4626,"n":94,"partial":false},{"yr":2024,"med":5011,"n":90,"partial":false},{"yr":2025,"med":4874,"n":62,"partial":false},{"yr":2026,"med":5564,"n":49,"partial":true}]}],"counties":[{"name":"Anderson","cur":{"n":26,"med":11618,"wt":7733,"vol":5691000,"acres":736,"medAc":15.1,"medPrice":190000,"l2c":41,"c2c":32},"base":{"n":18,"med":10064,"wt":6355,"vol":3483510,"acres":548,"medAc":12.9,"medPrice":156250,"l2c":102,"c2c":36},"hist":[{"yr":2020,"med":3772,"n":22},{"yr":2021,"med":5620,"n":34},{"yr":2022,"med":8675,"n":31},{"yr":2023,"med":7012,"n":22},{"yr":2024,"med":10000,"n":30},{"yr":2025,"med":10064,"n":18},{"yr":2026,"med":11618,"n":26}],"segs":[{"seg":"5–20","n":16,"med":14750},{"seg":"20.1–49.99","n":7,"med":6762},{"seg":"50+","n":3,"med":5000}]},{"name":"Bath","cur":{"n":12,"med":4657,"wt":3877,"vol":4169900,"acres":1075,"medAc":48.8,"medPrice":162500,"l2c":110,"c2c":38},"base":{"n":14,"med":4272,"wt":3676,"vol":2969000,"acres":808,"medAc":49.0,"medPrice":187500,"l2c":10,"c2c":26},"hist":[{"yr":2020,"med":1761,"n":11},{"yr":2021,"med":3733,"n":15},{"yr":2022,"med":2096,"n":16},{"yr":2023,"med":3197,"n":10},{"yr":2024,"med":2852,"n":11},{"yr":2025,"med":4272,"n":14},{"yr":2026,"med":4657,"n":12}],"segs":[{"seg":"5–20","n":4,"med":8365},{"seg":"20.1–49.99","n":2,"med":null},{"seg":"50+","n":6,"med":3334}]},{"name":"Bourbon","cur":{"n":10,"med":21187,"wt":12949,"vol":5188700,"acres":401,"medAc":22.4,"medPrice":559950,"l2c":35,"c2c":40},"base":{"n":15,"med":15833,"wt":10325,"vol":5836350,"acres":565,"medAc":18.0,"medPrice":285000,"l2c":49,"c2c":32},"hist":[{"yr":2020,"med":6861,"n":19},{"yr":2021,"med":7196,"n":40},{"yr":2022,"med":7432,"n":28},{"yr":2023,"med":9462,"n":34},{"yr":2024,"med":10841,"n":24},{"yr":2025,"med":15833,"n":15},{"yr":2026,"med":21187,"n":10}],"segs":[{"seg":"5–20","n":3,"med":22222},{"seg":"20.1–49.99","n":4,"med":22310},{"seg":"50+","n":3,"med":7500}]},{"name":"Boyle","cur":{"n":9,"med":16024,"wt":9294,"vol":3562000,"acres":383,"medAc":20.0,"medPrice":320000,"l2c":142,"c2c":25},"base":{"n":10,"med":10351,"wt":9340,"vol":4961500,"acres":531,"medAc":22.6,"medPrice":216000,"l2c":14,"c2c":32},"hist":[{"yr":2020,"med":7312,"n":6},{"yr":2021,"med":8162,"n":12},{"yr":2022,"med":9135,"n":10},{"yr":2023,"med":11964,"n":7},{"yr":2024,"med":3930,"n":11},{"yr":2025,"med":10351,"n":10},{"yr":2026,"med":16024,"n":9}],"segs":[{"seg":"5–20","n":5,"med":21575},{"seg":"20.1–49.99","n":2,"med":null},{"seg":"50+","n":2,"med":null}]},{"name":"Clark","cur":{"n":16,"med":14383,"wt":10916,"vol":3455925,"acres":317,"medAc":7.1,"medPrice":170000,"l2c":75,"c2c":34},"base":{"n":19,"med":11859,"wt":9359,"vol":9045910,"acres":967,"medAc":12.4,"medPrice":189500,"l2c":35,"c2c":30},"hist":[{"yr":2020,"med":7692,"n":31},{"yr":2021,"med":5836,"n":41},{"yr":2022,"med":11194,"n":29},{"yr":2023,"med":9124,"n":23},{"yr":2024,"med":10930,"n":26},{"yr":2025,"med":11859,"n":19},{"yr":2026,"med":14383,"n":16}],"segs":[{"seg":"5–20","n":13,"med":14522},{"seg":"20.1–49.99","n":0,"med":null},{"seg":"50+","n":3,"med":5752}]},{"name":"Fayette","cur":{"n":8,"med":33505,"wt":19889,"vol":8821300,"acres":444,"medAc":12.8,"medPrice":685000,"l2c":28,"c2c":44},"base":{"n":14,"med":26298,"wt":24214,"vol":6969900,"acres":288,"medAc":11.3,"medPrice":337000,"l2c":61,"c2c":34},"hist":[{"yr":2020,"med":16059,"n":14},{"yr":2021,"med":26932,"n":19},{"yr":2022,"med":20731,"n":19},{"yr":2023,"med":27885,"n":13},{"yr":2024,"med":26109,"n":18},{"yr":2025,"med":26298,"n":14},{"yr":2026,"med":33505,"n":8}],"segs":[{"seg":"5–20","n":5,"med":42064},{"seg":"20.1–49.99","n":0,"med":null},{"seg":"50+","n":3,"med":14167}]},{"name":"Franklin","cur":{"n":15,"med":9245,"wt":6698,"vol":3528850,"acres":527,"medAc":11.6,"medPrice":175000,"l2c":49,"c2c":24},"base":{"n":24,"med":9955,"wt":8451,"vol":7606950,"acres":900,"medAc":24.5,"medPrice":300000,"l2c":70,"c2c":36},"hist":[{"yr":2020,"med":7879,"n":20},{"yr":2021,"med":5353,"n":32},{"yr":2022,"med":11824,"n":15},{"yr":2023,"med":6881,"n":16},{"yr":2024,"med":7656,"n":16},{"yr":2025,"med":9955,"n":24},{"yr":2026,"med":9245,"n":15}],"segs":[{"seg":"5–20","n":11,"med":13879},{"seg":"20.1–49.99","n":1,"med":null},{"seg":"50+","n":3,"med":3209}]},{"name":"Garrard","cur":{"n":11,"med":11395,"wt":9469,"vol":2538000,"acres":268,"medAc":17.3,"medPrice":157000,"l2c":93,"c2c":41},"base":{"n":15,"med":5941,"wt":5467,"vol":3640000,"acres":666,"medAc":32.3,"medPrice":250000,"l2c":64,"c2c":33},"hist":[{"yr":2020,"med":4000,"n":27},{"yr":2021,"med":5194,"n":36},{"yr":2022,"med":9357,"n":17},{"yr":2023,"med":4225,"n":31},{"yr":2024,"med":5951,"n":19},{"yr":2025,"med":5941,"n":15},{"yr":2026,"med":11395,"n":11}],"segs":[{"seg":"5–20","n":6,"med":11734},{"seg":"20.1–49.99","n":3,"med":8217},{"seg":"50+","n":2,"med":null}]},{"name":"Harrison","cur":{"n":36,"med":9989,"wt":8840,"vol":6063160,"acres":686,"medAc":10.1,"medPrice":133500,"l2c":150,"c2c":38},"base":{"n":43,"med":9528,"wt":6660,"vol":8197781,"acres":1231,"medAc":10.2,"medPrice":150000,"l2c":128,"c2c":38},"hist":[{"yr":2020,"med":3494,"n":28},{"yr":2021,"med":4371,"n":40},{"yr":2022,"med":8065,"n":56},{"yr":2023,"med":7886,"n":47},{"yr":2024,"med":11691,"n":46},{"yr":2025,"med":9528,"n":43},{"yr":2026,"med":9989,"n":36}],"segs":[{"seg":"5–20","n":27,"med":13080},{"seg":"20.1–49.99","n":6,"med":7036},{"seg":"50+","n":3,"med":5670}]},{"name":"Jessamine","cur":{"n":22,"med":18641,"wt":20821,"vol":10995625,"acres":528,"medAc":10.3,"medPrice":272462,"l2c":145,"c2c":35},"base":{"n":22,"med":28372,"wt":16090,"vol":16993900,"acres":1056,"medAc":9.4,"medPrice":265000,"l2c":131,"c2c":28},"hist":[{"yr":2020,"med":25070,"n":15},{"yr":2021,"med":18943,"n":32},{"yr":2022,"med":23436,"n":20},{"yr":2023,"med":17257,"n":26},{"yr":2024,"med":40661,"n":28},{"yr":2025,"med":28372,"n":22},{"yr":2026,"med":18641,"n":22}],"segs":[{"seg":"5–20","n":13,"med":22291},{"seg":"20.1–49.99","n":7,"med":10167},{"seg":"50+","n":2,"med":null}]},{"name":"Madison","cur":{"n":38,"med":13695,"wt":14735,"vol":11186150,"acres":759,"medAc":14.0,"medPrice":234500,"l2c":33,"c2c":26},"base":{"n":27,"med":11656,"wt":9565,"vol":9594642,"acres":1003,"medAc":21.4,"medPrice":170000,"l2c":45,"c2c":38},"hist":[{"yr":2020,"med":7000,"n":29},{"yr":2021,"med":6069,"n":52},{"yr":2022,"med":8490,"n":35},{"yr":2023,"med":9269,"n":20},{"yr":2024,"med":11533,"n":30},{"yr":2025,"med":11656,"n":27},{"yr":2026,"med":13695,"n":38}],"segs":[{"seg":"5–20","n":24,"med":18519},{"seg":"20.1–49.99","n":13,"med":9588},{"seg":"50+","n":1,"med":null}]},{"name":"Mercer","cur":{"n":17,"med":9220,"wt":8523,"vol":4688566,"acres":550,"medAc":15.6,"medPrice":243806,"l2c":38,"c2c":31},"base":{"n":19,"med":16500,"wt":13240,"vol":3695900,"acres":279,"medAc":8.6,"medPrice":163000,"l2c":17,"c2c":26},"hist":[{"yr":2020,"med":4674,"n":35},{"yr":2021,"med":5990,"n":42},{"yr":2022,"med":6570,"n":24},{"yr":2023,"med":7963,"n":22},{"yr":2024,"med":8116,"n":23},{"yr":2025,"med":16500,"n":19},{"yr":2026,"med":9220,"n":17}],"segs":[{"seg":"5–20","n":9,"med":9929},{"seg":"20.1–49.99","n":3,"med":5791},{"seg":"50+","n":5,"med":6762}]},{"name":"Montgomery","cur":{"n":11,"med":8318,"wt":4813,"vol":3387000,"acres":704,"medAc":12.1,"medPrice":146000,"l2c":77,"c2c":40},"base":{"n":9,"med":7182,"wt":7094,"vol":2574900,"acres":363,"medAc":27.1,"medPrice":190000,"l2c":29,"c2c":35},"hist":[{"yr":2020,"med":3344,"n":16},{"yr":2021,"med":3417,"n":18},{"yr":2022,"med":5191,"n":15},{"yr":2023,"med":5217,"n":23},{"yr":2024,"med":9000,"n":15},{"yr":2025,"med":7182,"n":9},{"yr":2026,"med":8318,"n":11}],"segs":[{"seg":"5–20","n":8,"med":11771},{"seg":"20.1–49.99","n":1,"med":null},{"seg":"50+","n":2,"med":null}]},{"name":"Nicholas","cur":{"n":18,"med":5006,"wt":4708,"vol":4178823,"acres":888,"medAc":33.7,"medPrice":199000,"l2c":32,"c2c":40},"base":{"n":16,"med":4271,"wt":4510,"vol":3684780,"acres":817,"medAc":49.0,"medPrice":242500,"l2c":48,"c2c":35},"hist":[{"yr":2020,"med":2262,"n":9},{"yr":2021,"med":2369,"n":18},{"yr":2022,"med":4458,"n":17},{"yr":2023,"med":3600,"n":15},{"yr":2024,"med":3789,"n":23},{"yr":2025,"med":4271,"n":16},{"yr":2026,"med":5006,"n":18}],"segs":[{"seg":"5–20","n":3,"med":6000},{"seg":"20.1–49.99","n":7,"med":6103},{"seg":"50+","n":8,"med":4068}]},{"name":"Scott","cur":{"n":43,"med":34760,"wt":20663,"vol":11371373,"acres":550,"medAc":6.7,"medPrice":230000,"l2c":84,"c2c":34},"base":{"n":46,"med":26135,"wt":20301,"vol":12468000,"acres":614,"medAc":8.1,"medPrice":238500,"l2c":54,"c2c":32},"hist":[{"yr":2020,"med":6125,"n":43},{"yr":2021,"med":7733,"n":64},{"yr":2022,"med":13571,"n":57},{"yr":2023,"med":13181,"n":51},{"yr":2024,"med":15243,"n":50},{"yr":2025,"med":26135,"n":46},{"yr":2026,"med":34760,"n":43}],"segs":[{"seg":"5–20","n":37,"med":36690},{"seg":"20.1–49.99","n":5,"med":10969},{"seg":"50+","n":1,"med":null}]},{"name":"Woodford","cur":{"n":13,"med":28281,"wt":19114,"vol":5335198,"acres":279,"medAc":8.8,"medPrice":346000,"l2c":46,"c2c":31},"base":{"n":5,"med":18515,"wt":17440,"vol":3115000,"acres":179,"medAc":47.5,"medPrice":625000,"l2c":74,"c2c":48},"hist":[{"yr":2020,"med":7106,"n":8},{"yr":2021,"med":12500,"n":17},{"yr":2022,"med":18098,"n":10},{"yr":2023,"med":12162,"n":13},{"yr":2024,"med":18999,"n":17},{"yr":2025,"med":18515,"n":5},{"yr":2026,"med":28281,"n":13}],"segs":[{"seg":"5–20","n":10,"med":40558},{"seg":"20.1–49.99","n":1,"med":null},{"seg":"50+","n":2,"med":null}]}]}, G={"w":640,"h":480,"counties":[{"name":"Scott","d":"M181.628,105.161L220.188,72.82L234.194,55.38L241.191,47.192L251.668,71.776L273.832,96.71L282.022,127.341L278.522,134.111L292.574,165.447L221.193,197.855L218.845,203.195L210.667,191.428L211.859,178.249L193.136,179.639L187.308,170.364Z","c":[233,131]},{"name":"Franklin","d":"M98.721,111.958L127.978,95.713L139.617,103.242L165.27,110.814L181.628,105.161L187.308,170.364L141.602,192.662L141.563,202.636L128.64,212.557L88.9,197.398L95.995,184.257L97.42,136.887L111.556,113.448Z","c":[138,152]},{"name":"Jessamine","d":"M191.676,308.585L208.226,249.843L230.502,256.997L266.87,276.246L276.266,289.066L280.981,314.711L264.528,317.567L272.762,332.882L251.591,347.132L237.46,363.866L212.779,339.259L222.196,332.861L202.223,323.568L189.282,327.815Z","c":[234,304]},{"name":"Madison","d":"M251.591,347.132L272.762,332.882L264.528,317.567L280.981,314.711L289.198,304.73L297.435,315.407L304.479,310.055L299.756,292.251L313.855,296.148L334.971,285.773L337.362,302.509L363.203,301.364L397.32,312.273L384.459,328.714L399.767,333.635L392.83,361.094L395.307,388.868L382.391,399.609L394.313,430.906L368.373,434.927L358.98,449.208L336.56,452.478L324.735,443.243L310.572,442.557L302.28,420.484L283.395,399.487Z","c":[333,367]},{"name":"Nicholas","d":"M360.181,97.261L389.198,60.816L419.559,71.715L428.87,68.815L439.402,75.523L450.059,101.463L464.059,100.66L477.036,120.163L472.417,127.676L430.61,171.399L427.041,160.376L414.187,162.225L402.454,153.732L404.749,144.816L391.889,143.806L368.373,104.001Z","c":[418,113]},{"name":"Bath","d":"M430.61,171.399L472.417,127.676L487.655,134.69L506.33,132.407L524.036,153.277L522.956,163.617L541.75,172.354L555.863,180.058L546.58,188.34L578.31,200.493L574.9,210.503L598.396,216.663L586.811,228.901L562.165,225.593L563.482,240.186L550.651,247.079L535.329,238.672L502.6,251.061L488.393,233.36L482.413,217.018L462.347,194.359L431.859,185.284Z","c":[507,191]},{"name":"Boyle","d":"M86.558,403.991L87.849,384.05L179.764,370.181L192.701,376.624L195.031,388.74L207.965,403.014L207.954,409.782L178.446,422.897L178.446,422.897L146.544,438.469L128.815,445.167L94.592,444.289L82.816,439.592Z","c":[140,407]},{"name":"Harrison","d":"M241.191,47.192L264.489,40.785L267.979,26.535L277.296,31.875L292.419,19.038L355.239,10L352.946,21.051L370.407,21.348L362.338,44.888L379.835,50.88L389.198,60.816L360.181,97.261L332.232,120.851L299.554,136.229L278.522,134.111L282.022,127.341L273.832,96.71L251.668,71.776Z","c":[315,69]},{"name":"Bourbon","d":"M278.522,134.111L299.554,136.229L332.232,120.851L360.181,97.261L368.373,104.001L391.889,143.806L404.749,144.816L402.454,153.732L414.187,162.225L427.041,160.376L430.61,171.399L396.83,203.273L330.132,223.447L299.642,204.266L307.797,177.538L301.93,165.079L292.574,165.447Z","c":[352,166]},{"name":"Clark","d":"M330.132,223.447L396.83,203.273L434.739,279.666L426.551,285.055L423.207,318.558L405.579,319.359L397.32,312.273L363.203,301.364L337.362,302.509L334.971,285.773L313.855,296.148L309.153,293.662L318.495,265.861L318.467,250.9L331.35,243.392Z","c":[375,263]},{"name":"Garrard","d":"M189.282,327.815L202.223,323.568L222.196,332.861L212.779,339.259L237.46,363.866L251.591,347.132L283.395,399.487L302.28,420.484L310.572,442.557L301.167,470L277.54,464.679L269.271,461.12L220.908,420.132L207.965,403.014L195.031,388.74L192.701,376.624L179.764,370.181L192.732,362.732L196.291,349.56Z","c":[248,401]},{"name":"Fayette","d":"M218.845,203.195L221.193,197.855L292.574,165.447L301.93,165.079L307.797,177.538L299.642,204.266L330.132,223.447L331.35,243.392L318.467,250.9L318.495,265.861L309.153,293.662L313.855,296.148L299.756,292.251L304.479,310.055L297.435,315.407L289.198,304.73L280.981,314.711L276.266,289.066L266.87,276.246L230.502,256.997L208.226,249.843Z","c":[274,234]},{"name":"Woodford","d":"M187.308,170.364L193.136,179.639L211.859,178.249L210.667,191.428L218.845,203.195L208.226,249.843L191.676,308.585L172.859,314.593L168.233,289.644L152.98,286.032L163.574,277.519L163.618,263.626L146.139,231.507L153.224,216.571L141.563,202.636L141.602,192.662Z","c":[181,234]},{"name":"Mercer","d":"M87.17,296.06L101.296,290.082L104.88,277.989L116.654,270.566L134.235,275.987L163.618,263.626L163.574,277.519L152.98,286.032L168.233,289.644L172.859,314.593L191.676,308.585L189.282,327.815L196.291,349.56L192.732,362.732L179.764,370.181L87.849,384.05L96.484,311.429Z","c":[138,329]},{"name":"Montgomery","d":"M430.61,171.399L431.859,185.284L462.347,194.359L482.413,217.018L488.393,233.36L502.6,251.061L496.77,255.382L499.344,284.572L484.136,292.168L462.983,290.178L434.739,279.666L396.83,203.273Z","c":[451,237]},{"name":"Anderson","d":"M64.069,235.363L81.738,220.867L88.9,197.398L128.64,212.557L141.563,202.636L153.224,216.571L146.139,231.507L163.618,263.626L134.235,275.987L116.654,270.566L104.88,277.989L101.296,290.082L87.17,296.06L61.338,294.834L55.53,285.178L46.079,293.306L41.604,262.283L41.68,251.597L54.577,252.399Z","c":[101,250]}]}, root=document.getElementById('bli');
+const $=id=>root.querySelector('#'+id);
+const f$=v=>v==null?'—':'$'+Math.round(v).toLocaleString('en-US');
+const fN=v=>v==null?'—':Math.round(v).toLocaleString('en-US');
+const fM=v=>'$'+((v||0)/1e6).toFixed(1)+'M';
+const pct=(a,b)=>(a==null||b==null||!b)?null:(a-b)/b*100;
+const chg=(a,b,inv)=>{const p=pct(a,b);if(p==null)return '<span>—</span>';const good=inv?p<0:p>0;return `<span class="${good?'up':'down'}">${p>0?'+':''}${p.toFixed(0)}%</span>`};
+const days=v=>v==null?'—':v+' days';
+function render(D){
+const M=D.meta,CY=M.cy,BY=M.by,O=D.overall,c=O.cur,b=O.base;
+$('sub').textContent=`Closed MLS land and farm sales, 5+ acres, no homes · ${M.range} · 16 counties · Updated ${M.updatedLabel}`;
+$('lead').innerHTML=`${M.partial?'So far in':'In'} ${CY}, ${c.n} raw land and farm tracts sold across the Bluegrass at a median of <strong>${f$(c.med)} per acre</strong>, ${chg(c.med,b.med)} from ${BY}. Pick a county on the map below to see its own numbers.`;
+const cards=[['Median price per acre',f$(c.med),chg(c.med,b.med)+` vs. ${BY} (${f$(b.med)})`],
+['Land sales',fN(c.n),`${BY}: ${fN(b.n)} (full year)`],
+['Acres sold',fN(c.acres),`${BY}: ${fN(b.acres)}`],
+['Sales volume',fM(c.vol),`${BY}: ${fM(b.vol)}`],
+['Listing to contract',days(c.l2c),`${BY}: ${days(b.l2c)} (median)`],
+['Contract to closing',days(c.c2c),`${BY}: ${days(b.c2c)} (median)`]];
+if(O.cash!=null)cards.push(['Cash purchases',O.cash+'%',`Share of ${CY} sales`]);
+$('cards').innerHTML=cards.map(x=>`<div class="card"><div class="k">${x[0]}</div><div class="v">${x[1]}</div><div class="d">${x[2]}</div></div>`).join('');
+$('cardnote').textContent=`Change is compared with calendar year ${BY}.`+(M.partial?` ${CY} figures run through ${M.through}.`:'');
+$('segnote').textContent=`Smaller tracts sell for far more per acre. Each group's median is shown with its change from ${BY}.`;
+root.querySelectorAll('.vsb').forEach(e=>e.textContent='vs. '+BY);
+$('mrange').textContent=`${M.histStart} through ${M.range.split(' – ')[1]}`;
+$('segtb').innerHTML=D.segs.map(s=>`<tr><td><strong>${s.seg} acres</strong></td><td class="num">${f$(s.cur.med)}</td><td class="num">${chg(s.cur.med,s.base.med)}</td><td class="num">${f$(s.cur.medPrice)}</td><td class="num">${s.cur.medAc??'—'}</td><td class="num">${s.cur.n}</td></tr>`).join('');
+// trend
+const lab={};D.years.forEach(y=>lab[y.yr]=y.label);
+const series={'All tracts':D.years.map(y=>({yr:y.yr,med:y.med,n:y.n,partial:y.partial,label:y.label}))};
+D.segs.forEach(s=>series[s.seg+' acres']=s.hist.map(h=>({yr:h.yr,med:h.med,n:h.n,partial:h.partial,label:lab[h.yr]})));
+let tsel='All tracts';
+const partialNote=D.years.filter(y=>y.partial).map(y=>y.label).join(' and ');
+function drawTrend(){
+const pts=series[tsel].filter(p=>p.med!=null),W=900,H=340,x0=70,x1=870,y0=30,y1=290,raw=Math.max(...pts.map(p=>p.med))*1.15/4,step=[1000,2000,2500,5000,10000,20000].find(s=>s>=raw)||25000,mx=step*4;
+const X=i=>x0+40+i*(x1-x0-60)/Math.max(1,pts.length-1),Y=v=>y1-v/mx*(y1-y0);
+let s='';for(let k=0;k<=4;k++){const v=mx/4*k;s+=`<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3dccb"/><text x="${x0-14}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#5d6676">$${(v/1000).toLocaleString("en-US",{maximumFractionDigits:1})}k</text>`}
+s+=`<polyline fill="none" stroke="#16243B" stroke-width="2.5" points="${pts.map((p,i)=>X(i)+','+Y(p.med)).join(' ')}"/>`;
+pts.forEach((p,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(p.med)}" r="6" fill="${p.partial?'#fff':'#16243B'}" stroke="#16243B" stroke-width="2.5"><title>${p.label}: ${f$(p.med)}/acre, ${p.n} sales</title></circle>
+<text x="${X(i)}" y="${Y(p.med)-14}" text-anchor="middle" font-size="13" font-weight="600" fill="#16243B">${f$(p.med)}</text>
+<text x="${X(i)}" y="${y1+22}" text-anchor="middle" font-size="12" fill="#5d6676">${p.yr}</text>
+<text x="${X(i)}" y="${y1+38}" text-anchor="middle" font-size="11" fill="#5d6676">${p.n} sales</text>`});
+$('trend').innerHTML=s;
+const a=pts.find(p=>p.yr===M.trendFrom)||pts[0],z=pts[pts.length-1];
+$('trendnote').innerHTML=`Median price per acre for ${tsel.toLowerCase()} went from ${f$(a.med)} in ${a.yr} to ${f$(z.med)} in ${z.yr} (${chg(z.med,a.med)}).`+(partialNote?` Partial years: ${partialNote}.`:'');
+$('trendbtns').innerHTML=Object.keys(series).map(k=>`<button class="t ${k===tsel?'on':''}" data-k="${k}">${k}</button>`).join('');
+$('trendbtns').querySelectorAll('button').forEach(bn=>bn.onclick=()=>{tsel=bn.dataset.k;drawTrend()});
+}
+drawTrend();
+// map
+const C={};D.counties.forEach(x=>C[x.name]=x);
+const CHG='Change vs. '+BY;
+const modes={'Price per acre':x=>x&&x.cur.n>=5?x.cur.med:null,'Sales activity':x=>x?x.cur.n:null,[CHG]:x=>(x&&x.cur.n>=5&&x.base.n>=5)?pct(x.cur.med,x.base.med):null};
+let mode='Price per acre',sel=C['Scott']?'Scott':D.counties[0].name;
+const ramp=['#EFE6D2','#D8C59A','#B8954A','#5E6B80','#16243B'];
+function colorFor(v,vals){if(v==null)return '#e9e4d8';if(mode===CHG){return v<0?'#c98b7f':v<15?'#D8C59A':v<40?'#8a9a7a':'#3f6b4c'}
+const s=[...vals].sort((a,b)=>a-b),i=s.indexOf(v);return ramp[Math.min(4,Math.floor(i/s.length*5))]}
+function drawMap(){
+const vals=D.counties.map(modes[mode]).filter(v=>v!=null);
+const svg=$('map');svg.setAttribute('viewBox',`0 0 ${G.w} ${G.h}`);
+const fillOf=g=>colorFor(modes[mode](C[g.name]),vals);
+svg.innerHTML=G.counties.map(g=>`<path class="cty ${g.name===sel?'sel':''}" data-n="${g.name}" d="${g.d}" fill="${fillOf(g)}"/>`).join('')+
+G.counties.map(g=>{const dark=['#5E6B80','#16243B','#3f6b4c'].includes(fillOf(g));return `<text class="lab" x="${g.c[0]}" y="${g.c[1]}" text-anchor="middle" fill="${dark?'#fff':'#16243B'}">${g.name}</text>`}).join('');
+svg.querySelectorAll('.cty').forEach(p=>{
+p.onmousemove=e=>{const x=C[p.dataset.n];if(!x)return;const t=$('tip'),r=svg.parentNode.getBoundingClientRect();
+t.innerHTML=`<strong>${x.name} County</strong><br>${x.cur.n>=5?f$(x.cur.med)+'/acre median':'Too few sales for a median'}<br>${x.cur.n} sales in ${CY}`;
+t.style.display='block';t.style.left=(e.clientX-r.left+14)+'px';t.style.top=(e.clientY-r.top+14)+'px'};
+p.onmouseleave=()=>$('tip').style.display='none';
+p.onclick=()=>{if(!C[p.dataset.n])return;sel=p.dataset.n;drawMap();drawDetail()}});
+$('mapbtns').innerHTML=Object.keys(modes).map(k=>`<button class="t ${k===mode?'on':''}" data-k="${k}">${k}</button>`).join('');
+$('mapbtns').querySelectorAll('button').forEach(bn=>bn.onclick=()=>{mode=bn.dataset.k;drawMap()});
+$('maplegend').innerHTML=mode===CHG?'<span><i style="background:#c98b7f"></i> Down</span><span><i style="background:#D8C59A"></i> 0–15%</span><span><i style="background:#8a9a7a"></i> 15–40%</span><span><i style="background:#3f6b4c"></i> 40%+</span><span><i style="background:#e9e4d8"></i> Too few sales</span>'
+:`<span>Lower</span>${ramp.map(c=>`<i style="background:${c}"></i>`).join('')}<span>Higher ${mode.toLowerCase()}</span>`;
+}
+function spark(h){const pts=h.filter(p=>p.med!=null&&p.yr<=CY);if(pts.length<2)return '';const hh=h.filter(p=>p.yr<=CY),W=300,H=90,mx=Math.max(...pts.map(p=>p.med))*1.15,yrs=hh.map(p=>p.yr),X=y=>15+(y-yrs[0])/Math.max(1,yrs[yrs.length-1]-yrs[0])*(W-30),Y=v=>H-20-v/mx*(H-30);
+return `<svg viewBox="0 0 ${W} ${H}"><polyline fill="none" stroke="#B8954A" stroke-width="2" points="${pts.map(p=>X(p.yr)+','+Y(p.med)).join(' ')}"/>${pts.map(p=>`<circle cx="${X(p.yr)}" cy="${Y(p.med)}" r="3.5" fill="#16243B"><title>${p.yr}: ${f$(p.med)}/acre (${p.n} sales)</title></circle>`).join('')}${hh.map(p=>`<text x="${X(p.yr)}" y="${H-4}" font-size="10" text-anchor="middle" fill="#5d6676">'${String(p.yr).slice(2)}</text>`).join('')}</svg>`}
+function drawDetail(){const x=C[sel],c=x.cur,b=x.base,small=c.n<10||b.n<10;
+$('detail').innerHTML=`<div class="eyebrow">County detail</div><h3 style="font-size:26px;margin:4px 0 2px">${x.name} County</h3>
+<div class="dl"><span>Median price per acre</span><span>${c.n>=5?f$(c.med):'—'}</span>
+<span>Change vs. ${BY}</span><span>${(c.n>=5&&b.n>=5)?chg(c.med,b.med):'—'}</span>
+<span>${CY} land sales</span><span>${c.n}</span><span>Acres sold</span><span>${fN(c.acres)}</span>
+<span>Sales volume</span><span>${fM(c.vol)}</span><span>Median tract size</span><span>${c.medAc??'—'} acres</span>
+<span>Median sale price</span><span>${f$(c.medPrice)}</span><span>Listing to contract</span><span>${days(c.l2c)}</span><span>Contract to closing</span><span>${days(c.c2c)}</span></div>
+<div class="k note" style="margin-top:8px">Median $/acre by tract size, ${CY}</div>
+<div class="dl">${x.segs.map(s=>`<span>${s.seg} acres (${s.n})</span><span>${s.med?f$(s.med):'—'}</span>`).join('')}</div>
+<div class="note">Median $/acre by year</div>${spark(x.hist)}
+${small?`<div class="flag">Small sample: under 10 sales in ${CY} or ${BY}, so this change can swing with the mix of tract sizes sold.</div>`:''}
+<div style="margin-top:14px"><a class="cta" href="tel:8594470299">Ask about ${x.name} County land</a></div>`}
+drawMap();drawDetail();
+// table
+const cols=[['County','name',x=>x.name],['Sales','n',x=>x.cur.n],['Median $/acre','med',x=>x.cur.n>=5?x.cur.med:null],['vs. '+BY,'chg',x=>(x.cur.n>=5&&x.base.n>=5)?pct(x.cur.med,x.base.med):null],['Median acres','ac',x=>x.cur.medAc],['Volume','vol',x=>x.cur.vol],['Days to contract','l2c',x=>x.cur.l2c]];
+let sk='med',sd=-1;
+function drawTable(){
+$('cthead').innerHTML=cols.map((c,i)=>`<th class="sort ${i?'num':''}" data-k="${c[1]}">${c[0]}${c[1]===sk?(sd<0?' ▾':' ▴'):''}</th>`).join('');
+$('cthead').querySelectorAll('th').forEach(th=>th.onclick=()=>{if(sk===th.dataset.k)sd=-sd;else{sk=th.dataset.k;sd=sk==='name'?1:-1}drawTable()});
+const get=cols.find(c=>c[1]===sk)[2];
+const rows=[...D.counties].sort((a,b)=>{const va=get(a),vb=get(b);if(va==null)return 1;if(vb==null)return -1;return (va>vb?1:va<vb?-1:0)*sd});
+$('ctb').innerHTML=rows.map(x=>`<tr data-n="${x.name}" style="cursor:pointer"><td><strong>${x.name}</strong></td><td class="num">${x.cur.n}</td><td class="num">${x.cur.n>=5?f$(x.cur.med):'—'}</td><td class="num">${(x.cur.n>=5&&x.base.n>=5)?chg(x.cur.med,x.base.med):'—'}</td><td class="num">${x.cur.medAc??'—'}</td><td class="num">${fM(x.cur.vol)}</td><td class="num">${x.cur.l2c??'—'}</td></tr>`).join('');
+$('ctb').querySelectorAll('tr').forEach(tr=>tr.onclick=()=>{sel=tr.dataset.n;drawMap();drawDetail();$('map').scrollIntoView({behavior:'smooth',block:'center'})});
+}
+drawTable();
+}
+// Load the latest numbers; if the data file can't be reached, show the copy built into this page.
+let done=false;
+const go=d=>{if(done)return;done=true;try{render(d)}catch(e){if(d!==FALLBACK)render(FALLBACK)}};
+const timer=setTimeout(()=>go(FALLBACK),3000);
+if(DATA_URL.indexOf('http')===0){
+fetch(DATA_URL+'?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()})
+.then(d=>{clearTimeout(timer);go(d&&d.meta&&d.counties&&d.meta.updated>=FALLBACK.meta.updated?d:FALLBACK)})
+.catch(()=>{clearTimeout(timer);go(FALLBACK)});
+}else{clearTimeout(timer);go(FALLBACK)}
+})();
+</script>
+</div>
