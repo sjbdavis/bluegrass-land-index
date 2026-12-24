@@ -139,7 +139,7 @@ const CS=D.counties.filter(x=>RK==='all'||x.region===RK);
 $('srcnote').textContent=`${B.label} · Source: ${B.source}`;
 $('title').textContent=B.title;
 $('sub').textContent=`Closed MLS land and farm sales, 5+ acres, no homes · ${M.range} · ${CS.length} counties · Updated ${M.updatedLabel}`;
-$('lead').innerHTML=`${M.partial?'So far in':'In'} ${CY}, ${c.n} raw land and farm tracts sold across ${B.phrase} at a median of <strong>${f$(c.med)} per acre</strong>, ${chg(c.med,b.med)} from ${BY}. Pick a county on the map below to see its own numbers.`;
+$('lead').innerHTML=`${M.partial?'So far in':'In'} ${CY}, ${c.n.toLocaleString("en-US")} raw land and farm tracts sold across ${B.phrase} at a median of <strong>${f$(c.med)} per acre</strong>, ${chg(c.med,b.med)} from ${BY}. Pick a county on the map below to see its own numbers.`;
 const cards=[['Median price per acre',f$(c.med),chg(c.med,b.med)+` vs. ${BY} (${f$(b.med)})`],
 ['Land sales',fN(c.n),`${BY}: ${fN(b.n)} (full year)`],
 ['Acres sold',fN(c.acres),`${BY}: ${fN(b.acres)}`],
